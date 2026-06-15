@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive visual correlation map between commercial tobacco products and the 12 organ systems of the human body. Explore health impacts by product and system.">
+    <title>Tobacco & Organ Systems — Correlation Map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header id="main-header">
+            <div class="header-content">
+                <div class="title-group">
+                    <h1>Tobacco <span class="accent">&times;</span> Body Systems</h1>
+                    <p class="subtitle">Interactive correlation map — commercial tobacco products &amp; 12 organ systems</p>
+                </div>
+                <div class="legend" id="legend">
+                    <div class="legend-item">
+                        <span class="legend-dot severe"></span>
+                        <span>Severe</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot high"></span>
+                        <span>High</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot moderate"></span>
+                        <span>Moderate</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot low"></span>
+                        <span>Low</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot minimal"></span>
+                        <span>Emerging</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Visualization -->
+        <main id="visualization-container">
+            <svg id="connection-svg" aria-hidden="true"></svg>
+            <div id="center-body">
+                <div class="body-label">Human Body</div>
+                <div class="body-icon">
+                    <svg viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Stylized human silhouette -->
+                        <circle cx="50" cy="22" r="16" fill="currentColor" opacity="0.3" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M50 38 L50 100" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+                        <path d="M50 50 L25 80" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+                        <path d="M50 50 L75 80" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+                        <path d="M50 100 L30 155" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+                        <path d="M50 100 L70 155" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.3"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Organ system nodes (positioned by JS) -->
+            <div id="organ-ring"></div>
+            <!-- Tobacco product nodes (positioned by JS) -->
+            <div id="product-ring"></div>
+        </main>
+
+        <!-- Detail Panel -->
+        <aside id="detail-panel" class="panel-hidden">
+            <button id="panel-close" aria-label="Close panel">&times;</button>
+            <div id="panel-content">
+                <div id="panel-header">
+                    <span id="panel-icon" class="panel-icon"></span>
+                    <h2 id="panel-title"></h2>
+                </div>
+                <p id="panel-description"></p>
+                <div id="panel-correlations"></div>
+            </div>
+        </aside>
+
+        <!-- Tooltip -->
+        <div id="tooltip" class="tooltip-hidden">
+            <div id="tooltip-title"></div>
+            <div id="tooltip-body"></div>
+        </div>
+
+        <!-- Instructions overlay -->
+        <div id="instructions">
+            <div class="instruction-card">
+                <span class="instruction-icon">🖱️</span>
+                <span>Click any node to explore correlations</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
